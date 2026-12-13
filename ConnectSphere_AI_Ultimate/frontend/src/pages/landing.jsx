@@ -1,0 +1,4 @@
+import React from 'react';
+import {Link} from 'react-router-dom';
+import '../styles/sphere.css';
+export default function LandingPage(){return <main className="sphere landing"><header><strong>◉ ConnectSphere AI</strong><Link to="/auth">Sign in</Link></header><section className="hero"><div><small>VIDEO COLLABORATION PLATFORM</small><h1>Connect. Collaborate. Create.</h1><p>Bring your team, classroom and community together in one meeting space.</p><Link className="primary" to="/auth">Get started</Link></div><div className="preview"><div>● Live meeting</div><div className="tiles">{['A','S','M','R'].map(x=><div key={x}>{x}</div>)}</div><p>Camera · Microphone · Screen sharing · Chat</p></div></section><section className="cards">{['Instant meetings','Schedule meetings','Live collaboration','Meeting history'].map(x=><article key={x}><h3>{x}</h3><p>Everything you need to stay connected.</p></article>)}</section></main>}

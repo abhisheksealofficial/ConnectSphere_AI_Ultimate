@@ -1,0 +1,967 @@
+/* CONNECTSPHERE AI MEETING INTERFACE */
+
+.meetRoot {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* PRE-MEETING LOBBY */
+
+.meetLobby {
+    min-height: 100vh;
+    background: #ffffff;
+    color: #202124;
+}
+
+.lobbyHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 35px;
+    color: #5f6368;
+    font-size: 23px;
+}
+
+.lobbyHeader svg {
+    font-size: 35px;
+    color: #1a73e8;
+}
+
+.lobbyContent {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 6%;
+    min-height: 70vh;
+    box-sizing: border-box;
+}
+
+.lobbyPreview {
+    position: relative;
+    background: #202124;
+    border-radius: 14px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.lobbyPreview video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scaleX(-1);
+}
+
+.previewName {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+.lobbyDetails {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+    text-align: center;
+}
+
+.lobbyDetails h1 {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.lobbyDetails p {
+    color: #5f6368;
+    margin-bottom: 25px;
+}
+
+/* LIVE MEETING */
+
+.meetVideoContainer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #141414;
+    color: white;
+    overflow: hidden;
+}
+
+/* TOP HEADER */
+
+.meetingHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+.meetingTitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.meetingTitle button {
+    color: #e8eaed;
+}
+
+.participantCount {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #303134;
+    padding: 10px 16px;
+    border-radius: 30px;
+}
+
+/* VIDEO STAGE */
+
+.meetingStage,
+.gridStage {
+    position: absolute;
+    top: 65px;
+    left: 12px;
+    right: 12px;
+    bottom: 95px;
+    overflow: hidden;
+}
+
+/* MAIN HOST VIDEO */
+
+.hostVideo {
+    position: absolute;
+    inset: 0;
+    background: #141414;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hostVideo video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* FLOATING PARTICIPANTS */
+
+.participantVideo {
+    position: absolute;
+    right: 10px;
+
+    --tile-width: clamp(130px, 16vw, 280px);
+
+    bottom: calc(
+        10px +
+        var(--tile-index, 0) *
+        (var(--tile-width) * 0.5625 + 12px)
+    );
+
+    width: var(--tile-width);
+    aspect-ratio: 16 / 9;
+    background: #202124;
+    border-radius: 12px;
+    border: 2px solid #8ab4f8;
+    overflow: hidden;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.participantVideo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TILED MEETING LAYOUT */
+
+.gridStage {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    grid-auto-rows: minmax(160px, 1fr);
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.gridVideo {
+    position: relative;
+    background: #202124;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 160px;
+}
+
+.gridVideo video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* CAMERA OFF AVATAR */
+
+.cameraAvatar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(45px, 8vw, 100px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #4267b2;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: clamp(22px, 4vw, 48px);
+}
+
+/* VIDEO NAME */
+
+.videoName {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 12;
+}
+
+.mutedIndicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #303134;
+    padding: 6px;
+    border-radius: 50%;
+}
+
+/* BOTTOM TOOLBAR */
+
+.meetingFooter {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+}
+
+.meetingControls {
+    position: relative;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #202124;
+    border-radius: 45px;
+    padding: 10px 14px;
+}
+
+.meetingControls .controlButton {
+    background: #3c4043;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.meetingControls .controlButton:hover {
+    background: #5f6368;
+}
+
+.meetingControls .disabledControl {
+    background: #ea4335;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.meetingControls .endCallButton {
+    background: #ea4335;
+    color: white;
+    width: 70px;
+    height: 48px;
+    border-radius: 30px;
+}
+
+.meetingControls .endCallButton:hover,
+.meetingControls .disabledControl:hover {
+    background: #d93025;
+}
+
+.sideControls {
+    position: absolute;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sideControls button {
+    color: #e8eaed;
+    background: #303134;
+}
+
+/* RIGHT SIDEBAR */
+
+.meetSidebar {
+    position: absolute;
+    top: 65px;
+    right: 12px;
+    bottom: 95px;
+    width: 340px;
+    max-width: calc(100% - 24px);
+    background: white;
+    color: #202124;
+    border-radius: 15px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+}
+
+.sidebarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    border-bottom: 1px solid #dadce0;
+}
+
+.sidebarHeader h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* CHAT */
+
+.chattingDisplay {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.chatMessage {
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.chatMessage strong {
+    font-size: 13px;
+}
+
+.chatMessage p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #3c4043;
+}
+
+.chatInput {
+    display: flex;
+    align-items: center;
+    margin: 12px;
+    padding: 6px;
+    background: #f1f3f4;
+    border-radius: 30px;
+}
+
+.chatInput input {
+    min-width: 0;
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* PEOPLE PANEL */
+
+.peopleRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+}
+
+.peopleAvatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #4267b2;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+}
+
+.peopleRow p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #5f6368;
+}
+
+/* MEETING DETAILS */
+
+.infoContent {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.infoContent p {
+    overflow-wrap: anywhere;
+    color: #5f6368;
+    font-size: 14px;
+}
+
+/* NOTIFICATIONS */
+
+.meetingNotice {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #303134;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 50;
+    cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .meetingFooter {
+        flex-direction: column;
+        height: 125px;
+        gap: 8px;
+    }
+
+    .sideControls {
+        position: static;
+    }
+
+    .meetingStage,
+    .gridStage,
+    .meetSidebar {
+        bottom: 135px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .lobbyContent {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .lobbyHeader {
+        padding: 18px;
+        font-size: 20px;
+    }
+
+    .meetingHeader {
+        padding: 0 10px;
+    }
+
+    .meetingTitle {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .participantVideo {
+        --tile-width: 135px;
+    }
+
+    .meetingControls {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .meetingControls .controlButton,
+    .meetingControls .disabledControl {
+        width: 38px;
+        height: 38px;
+    }
+
+    .meetingControls .endCallButton {
+        width: 50px;
+        height: 38px;
+    }
+
+    .meetingControls svg {
+        font-size: 20px;
+    }
+
+    .videoName {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+
+    .meetSidebar {
+        width: 320px;
+    }
+}
+
+/* PERMANENT HOST SPOTLIGHT */
+
+.newMeetingStage {
+    position: absolute;
+    top: 70px;
+    bottom: 95px;
+    left: 15px;
+    right: 15px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-auto-rows: 145px;
+
+    gap: 12px;
+    padding: 5px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* LARGE SCREEN */
+
+.mainScreen {
+    position: sticky;
+    top: 0;
+
+    grid-column: 1;
+    grid-row: 1 / span 4;
+
+    height: calc(100dvh - 180px);
+
+    background: #202124;
+    border-radius: 16px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 5;
+}
+
+.mainScreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* SMALL PARTICIPANT WINDOWS */
+
+.smallScreen {
+    position: relative;
+
+    grid-column: 2;
+
+    min-width: 0;
+    height: 145px;
+
+    background: #303134;
+    border-radius: 12px;
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.smallScreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.smallScreen:hover {
+    outline: 2px solid #8ab4f8;
+}
+
+/* PIN AND UNPIN BUTTON */
+
+.pinButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(32, 33, 36, 0.85);
+    color: white;
+
+    cursor: pointer;
+    z-index: 20;
+}
+
+.pinButton:hover {
+    background: #5f6368;
+}
+
+.pinButton svg {
+    font-size: 20px;
+}
+
+/* RESTORE ORIGINAL HOST */
+
+.restoreHostButton {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #8ab4f8;
+    color: #202124;
+
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 25px;
+
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 25;
+}
+
+/* WAITING FOR HOST */
+
+.waitingHost {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #e8eaed;
+
+    padding: 25px;
+    gap: 12px;
+}
+
+.waitingHost h2 {
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.waitingHost p {
+    color: #9aa0a6;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .newMeetingStage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 120px;
+
+        bottom: 135px;
+    }
+
+    .mainScreen {
+        grid-column: 1 / -1;
+        grid-row: 1 / span 3;
+
+        height: 380px;
+        max-height: 50dvh;
+    }
+
+    .smallScreen {
+        grid-column: auto;
+        height: 120px;
+    }
+
+    .pinButton {
+        width: 30px;
+        height: 30px;
+    }
+
+    .waitingHost h2 {
+        font-size: 18px;
+    }
+/* GOOGLE MEET STYLE EMOJI REACTIONS */
+
+.reactionWrapper {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reactionPicker {
+    position: fixed !important;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: max-content;
+    max-width: calc(100vw - 20px);
+
+    gap: 4px;
+    padding: 6px 10px;
+
+    background: #292a2d;
+    border-radius: 40px;
+    box-shadow: 0 4px 15px #0005;
+
+    z-index: 99999;
+}
+
+.reactionEmoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin: 0;
+    font-size: 26px;
+    line-height: 1;
+    font-family: "Segoe UI Emoji",
+                 "Apple Color Emoji",
+                 "Noto Color Emoji", sans-serif;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.reactionEmoji:hover {
+    background: #ffffff15;
+    transform: scale(1.2);
+}
+
+.reactionEmoji:active {
+    transform: scale(0.85);
+}
+
+/* FLOATING EMOJIS */
+
+.floatingReactionLayer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9000;
+}
+
+.floatingReaction {
+    position: absolute;
+    bottom: 95px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+    animation: floatEmoji 4s linear forwards;
+}
+
+.floatingEmoji {
+    font-size: 36px;
+    line-height: 1.2;
+    font-family: "Segoe UI Emoji",
+                 "Apple Color Emoji",
+                 "Noto Color Emoji", sans-serif;
+    animation: emojiBounce 0.5s ease-out;
+}
+
+.reactionSender {
+    color: white;
+    background: rgba(32, 33, 36, 0.85);
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes floatEmoji {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.6);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translate(0, -25px) scale(1);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translate(12px, -100px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-8px, -190px);
+    }
+
+    80% {
+        opacity: 0.8;
+        transform: translate(10px, -260px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(0, -340px) scale(0.7);
+    }
+}
+
+@keyframes emojiBounce {
+    0% {
+        transform: scale(0.5);
+    }
+
+    45% {
+        transform: scale(1.3) rotate(-10deg);
+    }
+
+    75% {
+        transform: scale(0.95) rotate(8deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes reactionPickerOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+/* MOBILE EMOJI SUPPORT */
+
+@media (max-width: 600px) {
+
+    .reactionPicker {
+        gap: 0;
+        padding: 4px;
+    }
+
+    .reactionEmoji {
+        width: min(34px, 10vw);
+        height: 36px;
+        font-size: 23px;
+    }
+
+    .floatingEmoji {
+        font-size: 30px;
+    }
+
+    .floatingReaction {
+        bottom: 140px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floatingReaction,
+    .floatingEmoji {
+        animation: none;
+    }
+}
+@media (max-width: 1000px) {
+    .reactionPicker {
+        bottom: 135px;
+    }
+}
+
+@media (min-width: 1001px) {
+    .reactionPicker {
+        bottom: 95px;
+    }
+}
+
+.meetingFooter {
+    overflow: visible !important;
+}
+.floatingReaction {
+    animation: meetReactionRise 4s ease-out forwards !important;
+}
+
+@keyframes meetReactionRise {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translateY(-40px) scale(1.2);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(-120px) scale(1);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translateY(-250px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-400px) scale(0.8);
+    }
+}
+}
