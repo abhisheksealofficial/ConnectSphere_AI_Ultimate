@@ -1,3 +1,4 @@
+Developed by Abhishek Seal.
 # ConnectSphere AI — development prototype
 Based on the uploaded Zoom clone. Requires Node.js, npm and a running local MongoDB service. Open this folder in VS Code and run `.\START_WINDOWS.bat` in PowerShell. Open http://localhost:3000. Backend uses port 8000 and local database zoom (override MONGODB_URI if needed). Stop older servers before starting. Keep both terminals open.
 
